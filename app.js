@@ -1,39 +1,102 @@
+// Arxa planda hərəkət edən xətlər və simvollar
+(function initCanvas() {
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  const symbols = ['+', '×', '01', '24fps', '[]', '//', '◈'];
+  let nodes = [];
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const count = Math.max(14, Math.floor((canvas.width * canvas.height) / 55000));
+    nodes = Array.from({ length: count }, (_, i) => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      sym: symbols[i % symbols.length]
+    }));
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+
+      if (a.x < 0 || a.x > canvas.width) a.vx *= -1;
+      if (a.y < 0 || a.y > canvas.height) a.vy *= -1;
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 140) {
+          ctx.strokeStyle = `rgba(217, 119, 6, ${(1 - dist / 140) * 0.14})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+
+      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(200, 206, 218, 0.22)';
+      ctx.fillText(a.sym, a.x, a.y);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  draw();
+})();
+
+// Anket mərhələləri
 const mediaSteps = [
   {
-    title: "1. Ən çox baxdığın Serial",
-    desc: "Serialın adını yaz və siyahıdan seç.",
-    label: "Bu serialda neçə bölüm izləmisən?",
-    placeholder: "Məs: Kurtlar Vadisi"
+    code: "01 / 05",
+    title: "Ən çox baxdığın Serial",
+    desc: "Serialın adını yaz və baxdığın bölüm sayını qeyd et.",
+    countLabel: "Baxdığın seriya (bölüm) sayı",
+    defaultType: "Serial"
   },
   {
-    title: "2. Ən çox baxdığın Film",
-    desc: "Filmin adını yaz və siyahıdan seç.",
-    label: "Bu filmə təxmini neçə dəfə baxmısan?",
-    placeholder: "Məs: Inception"
+    code: "02 / 05",
+    title: "Ən çox baxdığın Film",
+    desc: "Filmin adını yaz və təxmini neçə dəfə baxdığını qeyd et.",
+    countLabel: "Təxmini baxış sayı",
+    defaultType: "Film"
   },
   {
-    title: "3. Siyahıda 3-cü yer",
-    desc: "Digər çox izlədiyin bir serial və ya film seç.",
-    label: "Neçə bölüm / dəfə izləmisən?",
-    placeholder: "Məs: Breaking Bad"
+    code: "03 / 05",
+    title: "Siyahıda 3-cü yer",
+    desc: "Çox baxdığın növbəti film və ya serialı yaz.",
+    countLabel: "Bölüm və ya baxış sayı",
+    defaultType: "Film / Serial"
   },
   {
-    title: "4. Siyahıda 4-cü yer",
-    desc: "Sevimlilərindən daha bir film və ya serial.",
-    label: "Neçə bölüm / dəfə izləmisən?",
-    placeholder: "Məs: Interstellar"
+    code: "04 / 05",
+    title: "Siyahıda 4-cü yer",
+    desc: "Sıralamanı davam etdirmək üçün növbəti əsəri yaz.",
+    countLabel: "Bölüm və ya baxış sayı",
+    defaultType: "Film / Serial"
   },
   {
-    title: "5. Siyahıda 5-ci yer",
-    desc: "Top 5 siyahını tamamlayan son seçim.",
-    label: "Neçə bölüm / dəfə izləmisən?",
-    placeholder: "Məs: The Mentalist"
+    code: "05 / 05",
+    title: "Siyahıda 5-ci yer",
+    desc: "İlk beşliyi tamamlamaq üçün son əsəri yaz.",
+    countLabel: "Bölüm və ya baxış sayı",
+    defaultType: "Film / Serial"
   }
 ];
 
-let currentStepIndex = 0;
-let currentSelection = null;
-let searchTimeout = null;
+let stepIdx = 0;
+let selectedType = null;
+let timer = null;
 
 const userData = {
   name: "",
@@ -43,116 +106,82 @@ const userData = {
   genre: ""
 };
 
-// Ekran dəyişmə funksiyası
 function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
 
-// 1. Giriş düyməsi
 document.getElementById('start-btn').addEventListener('click', () => {
-  const nameVal = document.getElementById('user-fullname').value.trim();
-  if (!nameVal) {
-    alert("Zəhmət olmasa Ad və Soyadını yaz.");
-    return;
-  }
-  userData.name = nameVal;
-  loadMediaStep();
+  const name = document.getElementById('user-fullname').value.trim();
+  if (!name) return;
+  userData.name = name;
+  loadStep();
   showScreen('quiz-screen');
 });
 
-function loadMediaStep() {
-  const step = mediaSteps[currentStepIndex];
-  document.getElementById('media-step-title').innerText = step.title;
-  document.getElementById('media-step-desc').innerText = step.desc;
-  document.getElementById('count-label').innerText = step.label;
-  document.getElementById('media-search-input').placeholder = step.placeholder;
+function loadStep() {
+  const s = mediaSteps[stepIdx];
+  selectedType = null;
+  document.getElementById('step-counter').innerText = s.code;
+  document.getElementById('media-step-title').innerText = s.title;
+  document.getElementById('media-step-desc').innerText = s.desc;
+  document.getElementById('count-label').innerText = s.countLabel;
   document.getElementById('media-search-input').value = "";
   document.getElementById('media-count').value = "";
-  document.getElementById('selected-preview').classList.add('hidden');
-  document.getElementById('autocomplete-list').innerHTML = "";
-  currentSelection = null;
-
-  const progress = ((currentStepIndex + 1) / 6) * 100;
-  document.getElementById('progress-fill').style.width = `${progress}%`;
+  document.getElementById('suggestions-box').innerHTML = "";
+  document.getElementById('progress-fill').style.width = `${((stepIdx + 1) / 5) * 80}%`;
 }
 
-// Canlı TMDB Autocomplete Axtarışı
 document.getElementById('media-search-input').addEventListener('input', (e) => {
-  clearTimeout(searchTimeout);
-  const query = e.target.value.trim();
-  const listEl = document.getElementById('autocomplete-list');
-
-  if (query.length < 2) {
-    listEl.innerHTML = "";
+  clearTimeout(timer);
+  const q = e.target.value.trim();
+  const box = document.getElementById('suggestions-box');
+  if (q.length < 2) {
+    box.innerHTML = "";
     return;
   }
 
-  searchTimeout = setTimeout(async () => {
+  timer = setTimeout(async () => {
     try {
       const res = await fetch('/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'search', query })
+        body: JSON.stringify({ action: 'suggest_titles', query: q })
       });
       const data = await res.json();
-      listEl.innerHTML = "";
-
-      (data.results || []).forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'autocomplete-item';
-        div.innerHTML = `
-          <img src="${item.poster}" alt="">
-          <div>
-            <div style="font-size:13px;font-weight:700;">${item.title}</div>
-            <div style="font-size:11px;color:#a1a1aa;">${item.type} ${item.year ? '• ' + item.year : ''}</div>
-          </div>
-        `;
-        div.onclick = () => {
-          currentSelection = item;
+      box.innerHTML = "";
+      (data.items || []).forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'suggestion-item';
+        row.innerHTML = `<span>${item.title}</span><span class="suggestion-meta">${item.type}${item.year ? ' · ' + item.year : ''}</span>`;
+        row.onclick = () => {
           document.getElementById('media-search-input').value = item.title;
-          document.getElementById('preview-poster').src = item.poster;
-          document.getElementById('preview-title').innerText = item.title;
-          document.getElementById('preview-type').innerText = item.type;
-          document.getElementById('selected-preview').classList.remove('hidden');
-          listEl.innerHTML = "";
+          selectedType = item.type;
+          box.innerHTML = "";
         };
-        listEl.appendChild(div);
+        box.appendChild(row);
       });
-    } catch (err) {
-      console.error("Axtarış xətası:", err);
+    } catch (_) {
+      box.innerHTML = "";
     }
   }, 350);
 });
 
-// Növbəti film/serial addımı
 document.getElementById('next-media-btn').addEventListener('click', () => {
-  const rawTitle = document.getElementById('media-search-input').value.trim();
-  const count = parseInt(document.getElementById('media-count').value);
+  const title = document.getElementById('media-search-input').value.trim();
+  const count = parseInt(document.getElementById('media-count').value, 10);
+  if (!title || !count || count < 1) return;
 
-  if (!rawTitle || !count || count < 1) {
-    alert("Zəhmət olmasa film/serial adını və izləmə sayını düzgün daxil et.");
-    return;
-  }
-
-  // İstifadəçi siyahıdan seçməyibsə belə adla yadda saxlayırıq
-  const itemToSave = currentSelection ? {
-    title: currentSelection.title,
-    type: currentSelection.type,
-    poster: currentSelection.poster,
+  const step = mediaSteps[stepIdx];
+  userData.items.push({
+    title,
+    type: selectedType || step.defaultType,
     count
-  } : {
-    title: rawTitle,
-    type: currentStepIndex === 0 ? "Serial" : "Film",
-    poster: "https://via.placeholder.com/342x513?text=Kino",
-    count
-  };
+  });
 
-  userData.items.push(itemToSave);
-  currentStepIndex++;
-
-  if (currentStepIndex < mediaSteps.length) {
-    loadMediaStep();
+  stepIdx++;
+  if (stepIdx < mediaSteps.length) {
+    loadStep();
   } else {
     document.getElementById('step-media').classList.remove('active');
     document.getElementById('step-habits').classList.add('active');
@@ -160,25 +189,19 @@ document.getElementById('next-media-btn').addEventListener('click', () => {
   }
 });
 
-// Seçim düymələri (Vərdiş və Janr)
-document.querySelectorAll('.options-grid').forEach(grid => {
-  const qKey = grid.dataset.question;
-  grid.querySelectorAll('.opt-btn').forEach(btn => {
+document.querySelectorAll('.choice-list').forEach(group => {
+  const key = group.dataset.question;
+  group.querySelectorAll('.choice').forEach(btn => {
     btn.addEventListener('click', () => {
-      grid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+      group.querySelectorAll('.choice').forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      userData[qKey] = btn.dataset.val;
+      userData[key] = btn.dataset.val;
     });
   });
 });
 
-// Nəticəni AI ilə generasiya etmək
 document.getElementById('finish-btn').addEventListener('click', async () => {
-  if (!userData.habit || !userData.vibe || !userData.genre) {
-    alert("Zəhmət olmasa bütün suallardan bir variant seç.");
-    return;
-  }
-
+  if (!userData.habit || !userData.vibe || !userData.genre) return;
   showScreen('loading-screen');
 
   try {
@@ -187,55 +210,51 @@ document.getElementById('finish-btn').addEventListener('click', async () => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'wrap', userData })
     });
-    const result = await res.json();
-
-    renderWrapped(result);
+    const ai = await res.json();
+    renderWrapped(ai);
     showScreen('wrapped-screen');
-  } catch (err) {
-    alert("Xəta baş verdi. Vercel API açarlarını yoxla.");
+  } catch (_) {
     showScreen('quiz-screen');
   }
 });
 
-function renderWrapped(aiData) {
+function renderWrapped(ai) {
   document.getElementById('wrapped-username').innerText = userData.name;
 
-  // Slayd 1: Top 5 siyahı
-  const top5El = document.getElementById('top5-list');
-  top5El.innerHTML = userData.items.map((item, idx) => `
-    <div class="top5-row">
-      <div class="rank-num">${idx + 1}</div>
-      <img src="${item.poster}" alt="${item.title}">
-      <div class="top5-info">
-        <h4>${item.title}</h4>
-        <span>${item.type} • ${item.count} ${item.type === 'Serial' ? 'bölüm' : 'dəfə'}</span>
+  const listEl = document.getElementById('top5-list');
+  listEl.innerHTML = userData.items.map((item, idx) => `
+    <div class="rank-card">
+      <div class="frame-box">
+        <span class="frame-top">FRM</span>
+        <span class="frame-num">0${idx + 1}</span>
+        <span class="frame-bot">${item.type === 'Serial' ? 'EP' : 'FLM'}</span>
+      </div>
+      <div>
+        <div class="rank-title">${item.title}</div>
+        <div class="rank-sub">${item.type} · ${item.count} ${item.type === 'Serial' ? 'bölüm' : 'dəfə'}</div>
       </div>
     </div>
   `).join('');
 
-  // Slayd 2: AI Tipləmə
-  document.getElementById('ai-archetype-title').innerText = aiData.archetypeTitle;
-  document.getElementById('ai-archetype-desc').innerText = aiData.archetypeDescription;
+  document.getElementById('ai-archetype-title').innerText = ai.archetypeTitle || "Xüsusi Profil";
+  document.getElementById('ai-archetype-desc').innerText = ai.archetypeDescription || "";
 
-  // Slayd 3: Tövsiyələr
   const recEl = document.getElementById('recommendations-list');
-  recEl.innerHTML = aiData.recommendations.map(rec => `
-    <div class="rec-card">
-      <img src="${rec.poster}" alt="${rec.title}">
-      <div class="rec-card-body">
-        <h4>${rec.title}</h4>
-        <p>${rec.reason}</p>
+  recEl.innerHTML = (ai.recommendations || []).map(rec => `
+    <div class="rec-item">
+      <div class="rec-head">
+        <span class="rec-title">${rec.title}</span>
+        <span class="rec-type">${rec.type || 'Seçim'}</span>
       </div>
+      <div class="rec-reason">${rec.reason || ''}</div>
     </div>
   `).join('');
 }
 
-// Slaydlar arası keçid
-window.goToSlide = function(slideNum) {
-  document.querySelectorAll('.wrapped-slide').forEach(s => s.classList.remove('active'));
-  document.getElementById(`slide-${slideNum}`).classList.add('active');
-
-  document.querySelectorAll('.ind').forEach((ind, idx) => {
-    ind.classList.toggle('active', idx < slideNum);
+window.goToSlide = function(num) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById(`slide-${num}`).classList.add('active');
+  document.querySelectorAll('.dot').forEach((d, idx) => {
+    d.classList.toggle('active', idx < num);
   });
 };
