@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kino Wrapped | İllik Film & Serial Xülasən</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- 1. GİRİŞ EKRANI -->
+    <section id="intro-screen" class="screen active">
+      <div class="badge">2026 XÜLASƏ</div>
+      <h1>Sənin Kino<br><span>Wrapped</span> Hekayən</h1>
+      <p>İzlədiyin serialları və filmləri yaz, süni intellekt sənin kino xarakterini çıxarsın.</p>
+      
+      <div class="input-group">
+        <input type="text" id="user-fullname" placeholder="Ad və Soyadın (məs: Hüseyn Əliyev)" autocomplete="off">
+      </div>
+      <button id="start-btn" class="primary-btn">Başla →</button>
+    </section>
+
+    <!-- 2. ANKET EKRANI -->
+    <section id="quiz-screen" class="screen">
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      
+      <!-- Addım 1: Top 5 Film və Serial -->
+      <div id="step-media" class="quiz-step active">
+        <h2 id="media-step-title">1. Ən çox baxdığın Serial</h2>
+        <p id="media-step-desc" class="subtext">Adını yaz və siyahıdan seç ki, posteri avtomatik yüklənsin.</p>
+        
+        <div class="search-wrapper">
+          <input type="text" id="media-search-input" placeholder="Axtar... (məs: Kurtlar Vadisi)" autocomplete="off">
+          <div id="autocomplete-list" class="autocomplete-items"></div>
+        </div>
+
+        <div id="selected-preview" class="selected-card hidden">
+          <img id="preview-poster" src="" alt="Poster">
+          <div>
+            <h4 id="preview-title"></h4>
+            <span id="preview-type"></span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label id="count-label" for="media-count">Bu serialda neçə bölüm izləmisən?</label>
+          <input type="number" id="media-count" min="1" placeholder="Məs: 97">
+        </div>
+
+        <button id="next-media-btn" class="primary-btn">Növbəti →</button>
+      </div>
+
+      <!-- Addım 2: Baxış vərdişləri və Janr -->
+      <div id="step-habits" class="quiz-step">
+        <h2>Son detallar</h2>
+        <p class="subtext">AI analizinin dəqiq olması üçün vərdişlərini seç.</p>
+
+        <div class="question-block">
+          <label>Ən çox nə vaxt izləyirsən?</label>
+          <div class="options-grid" data-question="habit">
+            <button type="button" class="opt-btn" data-val="Gecə yarısı hamı yatandan sonra">🌙 Gecə yarısı</button>
+            <button type="button" class="opt-btn" data-val="Həftəsonu ard-arda marafon edərək">🍿 Həftəsonu marafonu</button>
+            <button type="button" class="opt-btn" data-val="Yemək yeyərkən və ya boş vaxt tapanda">🍽️ Yemək vaxtı / Qısa fasilə</button>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label>Səni ekrana bağlayan nədir?</label>
+          <div class="options-grid" data-question="vibe">
+            <button type="button" class="opt-btn" data-val="Dərin psixologiya, sirr və beyin yandıran ssenari">🧠 Sirr və Psixologiya</button>
+            <button type="button" class="opt-btn" data-val="Gərginlik, mafiya, strategiya və aksiyon">🔥 Gərginlik və Strategiya</button>
+            <button type="button" class="opt-btn" data-val="Real həyat hekayələri və güclü dram">🎭 Dərin Dram</button>
+            <button type="button" class="opt-btn" data-val="Yumor, dinamika və rahat ab-hava">⚡ Yumor və Dinamika</button>
+          </div>
+        </div>
+
+        <div class="question-block">
+          <label>Yeni tövsiyələr üçün maraqlandığın mövzu:</label>
+          <div class="options-grid" data-question="genre">
+            <button type="button" class="opt-btn" data-val="Detektiv və Cinayət">🕵️ Detektiv & Cinayət</button>
+            <button type="button" class="opt-btn" data-val="Elmi-Fantastika (Sci-Fi)">🚀 Elmi-Fantastika</button>
+            <button type="button" class="opt-btn" data-val="Psixoloji Triller">👁️ Psixoloji Triller</button>
+            <button type="button" class="opt-btn" data-val="Aksiyon və Macəra">💥 Aksiyon</button>
+            <button type="button" class="opt-btn" data-val="Tarixi və Bioqrafiya">🏛️ Tarixi / Bioqrafiya</button>
+            <button type="button" class="opt-btn" data-val="Komediya">😂 Komediya</button>
+          </div>
+        </div>
+
+        <button id="finish-btn" class="primary-btn">Nəticəni Hazırla ✨</button>
+      </div>
+    </section>
+
+    <!-- YÜKLƏNMƏ EKRANI -->
+    <section id="loading-screen" class="screen">
+      <div class="loader"></div>
+      <h3>Süni İntellekt zövqünü analiz edir...</h3>
+      <p>Posterlər yüklənir və kino xarakterin yazılır.</p>
+    </section>
+
+    <!-- 3. SPOTIFY WRAPPED SLAYDLARI -->
+    <section id="wrapped-screen" class="screen">
+      <div class="story-indicators">
+        <span class="ind active"></span>
+        <span class="ind"></span>
+        <span class="ind"></span>
+      </div>
+
+      <!-- Slayd 1: Top 5 Sıralama -->
+      <div class="wrapped-slide active" id="slide-1">
+        <div class="slide-header">
+          <span class="tag">TOP 5 SİYAHIN</span>
+          <h2 id="wrapped-username">İstifadəçi</h2>
+        </div>
+        <div id="top5-list" class="top5-container"></div>
+        <button class="next-slide-btn" onclick="goToSlide(2)">Növbəti: AI Tipləmə →</button>
+      </div>
+
+      <!-- Slayd 2: AI Tipləmə -->
+      <div class="wrapped-slide" id="slide-2">
+        <div class="slide-header">
+          <span class="tag">SƏNİN KİNO XARAKTERİN</span>
+        </div>
+        <div class="ai-card">
+          <div class="ai-icon">🎬</div>
+          <h2 id="ai-archetype-title">Yüklənir...</h2>
+          <p id="ai-archetype-desc"></p>
+        </div>
+        <div class="slide-nav-row">
+          <button class="sec-btn" onclick="goToSlide(1)">← Geri</button>
+          <button class="next-slide-btn" onclick="goToSlide(3)">Tövsiyələr →</button>
+        </div>
+      </div>
+
+      <!-- Slayd 3: Tövsiyə edilən filmlər -->
+      <div class="wrapped-slide" id="slide-3">
+        <div class="slide-header">
+          <span class="tag">MÜTLƏQ BAXMALISAN</span>
+          <h2>Sənə Özəl Seçimlər</h2>
+        </div>
+        <div id="recommendations-list" class="rec-grid"></div>
+        <div class="slide-nav-row">
+          <button class="sec-btn" onclick="goToSlide(2)">← Geri</button>
+          <button class="next-slide-btn" onclick="location.reload()">Yenidən Başla ↻</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
