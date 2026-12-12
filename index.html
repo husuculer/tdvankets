@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="az">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,34 +12,50 @@
   <main class="viewport">
     <!-- GİRİŞ -->
     <section id="intro-screen" class="card active">
-      <div class="top-tag">
-        <span>ARCHIVE // 2026</span>
-        <span>01 — 05 RANK</span>
+      <div class="top-bar-row">
+        <div class="top-tag">
+          <span id="intro-archive-tag">ARCHIVE // 2026</span>
+          <span id="intro-rank-tag">01 — 05 RANK</span>
+        </div>
+        <div class="lang-switcher" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="az">AZ</button>
+        </div>
       </div>
 
-      <h1 class="hero-title">
-        SƏNİN<br />
-        <em>EKRAN</em><br />
-        XÜLASƏN
+      <h1 id="hero-title" class="hero-title">
+        YOUR<br />
+        <em>SCREEN</em><br />
+        WRAPPED
       </h1>
 
-      <p class="hero-sub">
-        Baxdığın serial və filmləri sırala, rəqəmləri yaz, xarakter analizini və tövsiyə siyahısını aç.
+      <p id="hero-sub" class="hero-sub">
+        Rank the shows and movies you watch most, enter your numbers, and unlock your viewer profile and recommendations.
       </p>
 
       <div class="input-block">
-        <label for="user-fullname">Ad və Soyad</label>
+        <label id="fullname-label" for="user-fullname">Full Name</label>
         <input id="user-fullname" type="text" autocomplete="off" />
       </div>
 
-      <button id="start-btn" class="cta-btn">Başla</button>
+      <button id="start-btn" class="cta-btn">Start</button>
     </section>
 
     <!-- ANKET -->
     <section id="quiz-screen" class="card">
-      <div class="top-tag">
-        <span id="step-code">STEP 01 / 05</span>
-        <span id="step-type-tag">SERIAL</span>
+      <div class="top-bar-row">
+        <div class="top-tag">
+          <span id="step-code">STEP 01 / 05</span>
+          <span id="step-type-tag">SHOW</span>
+        </div>
+        <div class="lang-switcher" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="az">AZ</button>
+        </div>
       </div>
 
       <div class="progress-track">
@@ -51,7 +67,7 @@
         <p id="media-hint" class="section-sub"></p>
 
         <div class="input-block search-wrap">
-          <label for="media-title-input">Film və ya Serial Adı</label>
+          <label id="media-title-label" for="media-title-input">Movie or Show Title</label>
           <input id="media-title-input" type="text" autocomplete="off" />
           <div id="search-dropdown" class="dropdown"></div>
         </div>
@@ -69,78 +85,69 @@
           <input id="media-count-input" type="number" min="1" max="10000" />
         </div>
 
-        <button id="media-next-btn" class="cta-btn">Növbəti</button>
+        <button id="media-next-btn" class="cta-btn">Next</button>
       </div>
 
       <div id="habits-form" class="subview">
-        <h2 class="section-title">Baxış Profili</h2>
-        <p class="section-sub">Analiz və tövsiyələrin sənə uyğun olması üçün seçim et.</p>
+        <h2 id="habits-heading" class="section-title">Viewing Profile</h2>
+        <p id="habits-sub" class="section-sub">Choose your habits so the profile and picks match your taste.</p>
 
         <div class="input-block">
-          <label>Ən çox nə vaxt baxırsan?</label>
-          <div class="pill-group" data-field="habit">
-            <button type="button" class="pill" data-value="Gecə gec saatlarda">Gecə gec saatlarda</button>
-            <button type="button" class="pill" data-value="Həftəsonu marafon şəklində">Həftəsonu marafon</button>
-            <button type="button" class="pill" data-value="Yemək və ya fasilə vaxtı">Fasilə / Yemək vaxtı</button>
-            <button type="button" class="pill" data-value="Hər gün müəyyən vaxtda">Gündəlik vərdiş</button>
-          </div>
+          <label id="habit-q-label">When do you watch most?</label>
+          <div id="habit-options" class="pill-group" data-field="habit"></div>
         </div>
 
         <div class="input-block">
-          <label>Səni ekrana bağlayan nədir?</label>
-          <div class="pill-group" data-field="vibe">
-            <button type="button" class="pill" data-value="Psixoloji oyun, sirr və gərginlik">Sirr və Psixologiya</button>
-            <button type="button" class="pill" data-value="Güc, strategiya, küçə və toqquşma">Strategiya və Güc</button>
-            <button type="button" class="pill" data-value="Dərin dram və real insan hekayələri">Dərin Dram</button>
-            <button type="button" class="pill" data-value="Yumor, sürət və rahat axın">Yumor və Sürət</button>
-          </div>
+          <label id="vibe-q-label">What keeps you hooked?</label>
+          <div id="vibe-options" class="pill-group" data-field="vibe"></div>
         </div>
 
         <div class="input-block">
-          <label>Ən çox maraqlandığın mövzu</label>
-          <div class="pill-group" data-field="topic">
-            <button type="button" class="pill" data-value="Cinayət və Araşdırma">Cinayət / Araşdırma</button>
-            <button type="button" class="pill" data-value="Elmi-Fantastika">Elmi-Fantastika</button>
-            <button type="button" class="pill" data-value="Triller və Gərginlik">Triller</button>
-            <button type="button" class="pill" data-value="Aksiyon və Macəra">Aksiyon</button>
-            <button type="button" class="pill" data-value="Tarixi və Bioqrafik">Tarixi / Bioqrafik</button>
-            <button type="button" class="pill" data-value="Komediya">Komediya</button>
-          </div>
+          <label id="topic-q-label">Topic you care about most</label>
+          <div id="topic-options" class="pill-group" data-field="topic"></div>
         </div>
 
-        <button id="generate-btn" class="cta-btn">Xülasəni Aç</button>
+        <button id="generate-btn" class="cta-btn">Open Wrapped</button>
       </div>
     </section>
 
     <!-- YÜKLƏNMƏ -->
     <section id="loading-screen" class="card center-box">
       <div class="spinner"></div>
-      <div class="loading-text">Məlumatlar toplanır və xülasə hazırlanır...</div>
+      <div id="loading-text" class="loading-text">Processing your picks and building your wrapped...</div>
     </section>
 
-    <!-- WRAPPED SLAŞDLAR -->
+    <!-- WRAPPED SLAYDLAR -->
     <section id="result-screen" class="card">
-      <div class="story-bars">
-        <i class="bar active"></i>
-        <i class="bar"></i>
-        <i class="bar"></i>
+      <div class="top-bar-row">
+        <div class="story-bars">
+          <i class="bar active"></i>
+          <i class="bar"></i>
+          <i class="bar"></i>
+        </div>
+        <div class="lang-switcher" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="tr">TR</button>
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="az">AZ</button>
+        </div>
       </div>
 
       <!-- Slayd 1: Top 5 -->
       <div id="slide-1" class="story-slide active">
         <div class="top-tag">
-          <span>TOP 01 — 05</span>
+          <span id="s1-tag">TOP 01 — 05</span>
           <span id="result-user-name"></span>
         </div>
-        <h2 class="section-title">Ən Çox Baxdıqların</h2>
+        <h2 id="s1-heading" class="section-title">Most Watched</h2>
         <div id="top5-cards" class="top5-grid"></div>
-        <button class="cta-btn" onclick="switchSlide(2)">Növbəti: Tipləmə</button>
+        <button id="s1-next-btn" class="cta-btn" onclick="switchSlide(2)">Next: Profile</button>
       </div>
 
       <!-- Slayd 2: AI Tipləmə -->
       <div id="slide-2" class="story-slide">
         <div class="top-tag">
-          <span>XARAKTER ANALİZİ</span>
+          <span id="s2-tag">VIEWER PROFILE</span>
           <span>02 / 03</span>
         </div>
         <div class="archetype-box">
@@ -149,22 +156,22 @@
           <p id="archetype-text" class="archetype-body"></p>
         </div>
         <div class="btn-row">
-          <button class="ghost-btn" onclick="switchSlide(1)">Geri</button>
-          <button class="cta-btn" onclick="switchSlide(3)">Növbəti: Tövsiyələr</button>
+          <button id="s2-back-btn" class="ghost-btn" onclick="switchSlide(1)">Back</button>
+          <button id="s2-next-btn" class="cta-btn" onclick="switchSlide(3)">Next: Watchlist</button>
         </div>
       </div>
 
       <!-- Slayd 3: Tövsiyələr -->
       <div id="slide-3" class="story-slide">
         <div class="top-tag">
-          <span>BAXMALI OLDUQLARIN</span>
+          <span id="s3-tag">WHAT TO WATCH</span>
           <span>03 / 03</span>
         </div>
-        <h2 class="section-title">Sənə Uyğun Seçimlər</h2>
+        <h2 id="s3-heading" class="section-title">Picked For You</h2>
         <div id="rec-cards" class="rec-list"></div>
         <div class="btn-row">
-          <button class="ghost-btn" onclick="switchSlide(2)">Geri</button>
-          <button class="cta-btn" onclick="location.reload()">Yenidən Et</button>
+          <button id="s3-back-btn" class="ghost-btn" onclick="switchSlide(2)">Back</button>
+          <button id="s3-restart-btn" class="cta-btn" onclick="location.reload()">Start Over</button>
         </div>
       </div>
     </section>
