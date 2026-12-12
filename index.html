@@ -1,132 +1,170 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>İzləmə Xülasəsi</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REEL // WRAPPED 2026</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <canvas id="bg-canvas"></canvas>
 
-  <main class="shell">
-    <!-- Giriş -->
-    <section id="intro-screen" class="panel active">
-      <div class="meta-line">REEL // ARCHIVE 2026</div>
-      <h1>İzləmə<br>Xülasəsi</h1>
-      <p class="lead">Ad və soyadını daxil et, baxdığın serialları və filmləri sırala, nəticəni mərhələli aç.</p>
+  <main class="viewport">
+    <!-- GİRİŞ -->
+    <section id="intro-screen" class="card active">
+      <div class="top-tag">
+        <span>ARCHIVE // 2026</span>
+        <span>01 — 05 RANK</span>
+      </div>
 
-      <div class="field">
+      <h1 class="hero-title">
+        SƏNİN<br />
+        <em>EKRAN</em><br />
+        XÜLASƏN
+      </h1>
+
+      <p class="hero-sub">
+        Baxdığın serial və filmləri sırala, rəqəmləri yaz, xarakter analizini və tövsiyə siyahısını aç.
+      </p>
+
+      <div class="input-block">
         <label for="user-fullname">Ad və Soyad</label>
-        <input type="text" id="user-fullname" autocomplete="off">
+        <input id="user-fullname" type="text" autocomplete="off" />
       </div>
 
-      <button id="start-btn" class="btn-main">Daxil ol</button>
+      <button id="start-btn" class="cta-btn">Başla</button>
     </section>
 
-    <!-- Anket -->
-    <section id="quiz-screen" class="panel">
-      <div class="meter"><div id="progress-fill"></div></div>
-
-      <div id="step-media" class="step active">
-        <div class="meta-line" id="step-counter">01 / 05</div>
-        <h2 id="media-step-title"></h2>
-        <p class="lead" id="media-step-desc"></p>
-
-        <div class="field search-box">
-          <label for="media-search-input">Ad</label>
-          <input type="text" id="media-search-input" autocomplete="off">
-          <div id="suggestions-box" class="suggestions"></div>
-        </div>
-
-        <div class="field">
-          <label for="media-count" id="count-label"></label>
-          <input type="number" id="media-count" min="1">
-        </div>
-
-        <button id="next-media-btn" class="btn-main">Növbəti</button>
+    <!-- ANKET -->
+    <section id="quiz-screen" class="card">
+      <div class="top-tag">
+        <span id="step-code">STEP 01 / 05</span>
+        <span id="step-type-tag">SERIAL</span>
       </div>
 
-      <div id="step-habits" class="step">
-        <div class="meta-line">SON MƏRHƏLƏ</div>
-        <h2>İzləmə Parametrləri</h2>
+      <div class="progress-track">
+        <div id="progress-bar"></div>
+      </div>
 
-        <div class="field">
+      <div id="media-form" class="subview active">
+        <h2 id="media-heading" class="section-title"></h2>
+        <p id="media-hint" class="section-sub"></p>
+
+        <div class="input-block search-wrap">
+          <label for="media-title-input">Film və ya Serial Adı</label>
+          <input id="media-title-input" type="text" autocomplete="off" />
+          <div id="search-dropdown" class="dropdown"></div>
+        </div>
+
+        <div id="live-card" class="mini-preview">
+          <img id="live-poster" src="" alt="" />
+          <div class="mini-meta">
+            <strong id="live-title"></strong>
+            <span id="live-info"></span>
+          </div>
+        </div>
+
+        <div class="input-block">
+          <label id="count-question-label" for="media-count-input"></label>
+          <input id="media-count-input" type="number" min="1" max="10000" />
+        </div>
+
+        <button id="media-next-btn" class="cta-btn">Növbəti</button>
+      </div>
+
+      <div id="habits-form" class="subview">
+        <h2 class="section-title">Baxış Profili</h2>
+        <p class="section-sub">Analiz və tövsiyələrin sənə uyğun olması üçün seçim et.</p>
+
+        <div class="input-block">
           <label>Ən çox nə vaxt baxırsan?</label>
-          <div class="choice-list" data-question="habit">
-            <button type="button" class="choice" data-val="Gecə saatlarında">Gecə saatlarında</button>
-            <button type="button" class="choice" data-val="Həftəsonu ardıcıl">Həftəsonu ardıcıl</button>
-            <button type="button" class="choice" data-val="Qısa fasilələrdə">Qısa fasilələrdə</button>
+          <div class="pill-group" data-field="habit">
+            <button type="button" class="pill" data-value="Gecə gec saatlarda">Gecə gec saatlarda</button>
+            <button type="button" class="pill" data-value="Həftəsonu marafon şəklində">Həftəsonu marafon</button>
+            <button type="button" class="pill" data-value="Yemək və ya fasilə vaxtı">Fasilə / Yemək vaxtı</button>
+            <button type="button" class="pill" data-value="Hər gün müəyyən vaxtda">Gündəlik vərdiş</button>
           </div>
         </div>
 
-        <div class="field">
-          <label>Səni ekranda saxlayan əsas xüsusiyyət</label>
-          <div class="choice-list" data-question="vibe">
-            <button type="button" class="choice" data-val="Psixoloji gərginlik və sirr">Psixoloji gərginlik və sirr</button>
-            <button type="button" class="choice" data-val="Strategiya, toqquşma və temp">Strategiya, toqquşma və temp</button>
-            <button type="button" class="choice" data-val="Real dram və xarakter dərinliyi">Real dram və xarakter dərinliyi</button>
-            <button type="button" class="choice" data-val="Yumor və yüngül axın">Yumor və yüngül axın</button>
+        <div class="input-block">
+          <label>Səni ekrana bağlayan nədir?</label>
+          <div class="pill-group" data-field="vibe">
+            <button type="button" class="pill" data-value="Psixoloji oyun, sirr və gərginlik">Sirr və Psixologiya</button>
+            <button type="button" class="pill" data-value="Güc, strategiya, küçə və toqquşma">Strategiya və Güc</button>
+            <button type="button" class="pill" data-value="Dərin dram və real insan hekayələri">Dərin Dram</button>
+            <button type="button" class="pill" data-value="Yumor, sürət və rahat axın">Yumor və Sürət</button>
           </div>
         </div>
 
-        <div class="field">
-          <label>Maraqlandığın mövzu</label>
-          <div class="choice-list" data-question="genre">
-            <button type="button" class="choice" data-val="Cinayət və Araşdırma">Cinayət və Araşdırma</button>
-            <button type="button" class="choice" data-val="Elmi-Fantastika">Elmi-Fantastika</button>
-            <button type="button" class="choice" data-val="Triller">Triller</button>
-            <button type="button" class="choice" data-val="Aksiyon">Aksiyon</button>
-            <button type="button" class="choice" data-val="Tarixi və Bioqrafik">Tarixi və Bioqrafik</button>
-            <button type="button" class="choice" data-val="Komediya">Komediya</button>
+        <div class="input-block">
+          <label>Ən çox maraqlandığın mövzu</label>
+          <div class="pill-group" data-field="topic">
+            <button type="button" class="pill" data-value="Cinayət və Araşdırma">Cinayət / Araşdırma</button>
+            <button type="button" class="pill" data-value="Elmi-Fantastika">Elmi-Fantastika</button>
+            <button type="button" class="pill" data-value="Triller və Gərginlik">Triller</button>
+            <button type="button" class="pill" data-value="Aksiyon və Macəra">Aksiyon</button>
+            <button type="button" class="pill" data-value="Tarixi və Bioqrafik">Tarixi / Bioqrafik</button>
+            <button type="button" class="pill" data-value="Komediya">Komediya</button>
           </div>
         </div>
 
-        <button id="finish-btn" class="btn-main">Xülasəni aç</button>
+        <button id="generate-btn" class="cta-btn">Xülasəni Aç</button>
       </div>
     </section>
 
-    <!-- Yüklənmə -->
-    <section id="loading-screen" class="panel center-panel">
-      <div class="scan-line"></div>
-      <p class="lead">Məlumatlar emal olunur...</p>
+    <!-- YÜKLƏNMƏ -->
+    <section id="loading-screen" class="card center-box">
+      <div class="spinner"></div>
+      <div class="loading-text">Məlumatlar toplanır və xülasə hazırlanır...</div>
     </section>
 
-    <!-- Nəticə Səhifələri -->
-    <section id="wrapped-screen" class="panel">
-      <div class="pager">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
+    <!-- WRAPPED SLAŞDLAR -->
+    <section id="result-screen" class="card">
+      <div class="story-bars">
+        <i class="bar active"></i>
+        <i class="bar"></i>
+        <i class="bar"></i>
       </div>
 
-      <!-- 1. Sıralama -->
-      <div class="slide active" id="slide-1">
-        <div class="meta-line">SIRALAMA 01 — 05</div>
-        <h2 id="wrapped-username"></h2>
-        <div id="top5-list" class="rank-list"></div>
-        <button class="btn-main" onclick="goToSlide(2)">Növbəti: Tipləmə</button>
+      <!-- Slayd 1: Top 5 -->
+      <div id="slide-1" class="story-slide active">
+        <div class="top-tag">
+          <span>TOP 01 — 05</span>
+          <span id="result-user-name"></span>
+        </div>
+        <h2 class="section-title">Ən Çox Baxdıqların</h2>
+        <div id="top5-cards" class="top5-grid"></div>
+        <button class="cta-btn" onclick="switchSlide(2)">Növbəti: Tipləmə</button>
       </div>
 
-      <!-- 2. AI Tipləmə -->
-      <div class="slide" id="slide-2">
-        <div class="meta-line">ANALİZ</div>
-        <h2 id="ai-archetype-title"></h2>
-        <p class="analysis-text" id="ai-archetype-desc"></p>
-        <div class="nav-pair">
-          <button class="btn-ghost" onclick="goToSlide(1)">Geri</button>
-          <button class="btn-main" onclick="goToSlide(3)">Növbəti: Tövsiyələr</button>
+      <!-- Slayd 2: AI Tipləmə -->
+      <div id="slide-2" class="story-slide">
+        <div class="top-tag">
+          <span>XARAKTER ANALİZİ</span>
+          <span>02 / 03</span>
+        </div>
+        <div class="archetype-box">
+          <div id="archetype-label" class="archetype-badge"></div>
+          <h2 id="archetype-title" class="archetype-heading"></h2>
+          <p id="archetype-text" class="archetype-body"></p>
+        </div>
+        <div class="btn-row">
+          <button class="ghost-btn" onclick="switchSlide(1)">Geri</button>
+          <button class="cta-btn" onclick="switchSlide(3)">Növbəti: Tövsiyələr</button>
         </div>
       </div>
 
-      <!-- 3. Tövsiyələr -->
-      <div class="slide" id="slide-3">
-        <div class="meta-line">Baxmalı olduqların</div>
-        <h2>Seçilmiş siyahı</h2>
-        <div id="recommendations-list" class="rec-stack"></div>
-        <div class="nav-pair">
-          <button class="btn-ghost" onclick="goToSlide(2)">Geri</button>
-          <button class="btn-main" onclick="location.reload()">Yenidən başla</button>
+      <!-- Slayd 3: Tövsiyələr -->
+      <div id="slide-3" class="story-slide">
+        <div class="top-tag">
+          <span>BAXMALI OLDUQLARIN</span>
+          <span>03 / 03</span>
+        </div>
+        <h2 class="section-title">Sənə Uyğun Seçimlər</h2>
+        <div id="rec-cards" class="rec-list"></div>
+        <div class="btn-row">
+          <button class="ghost-btn" onclick="switchSlide(2)">Geri</button>
+          <button class="cta-btn" onclick="location.reload()">Yenidən Et</button>
         </div>
       </div>
     </section>
