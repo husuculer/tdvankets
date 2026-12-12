@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap');
 
 * {
   box-sizing: border-box;
@@ -8,7 +8,7 @@
 
 :root {
   --bg: #050507;
-  --surface: rgba(12, 13, 18, 0.84);
+  --surface: rgba(12, 13, 18, 0.86);
   --border: rgba(255, 255, 255, 0.16);
   --text: #f7f8fb;
   --muted: #b3b9c6;
@@ -22,7 +22,7 @@ html, body {
   min-height: 100vh;
   background: var(--bg);
   color: var(--text);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
 
@@ -49,7 +49,7 @@ html, body {
 .card {
   display: none;
   width: 100%;
-  max-width: 470px;
+  max-width: 480px;
   background: var(--surface);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -77,22 +77,59 @@ html, body {
   }
 }
 
-.top-tag {
+.top-bar-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.top-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--accent-2);
-  margin-bottom: 14px;
   text-transform: uppercase;
 }
 
+.lang-switcher {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 7px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: #fff;
+}
+
+.lang-btn.active {
+  background: var(--accent-2);
+  color: #050507;
+}
+
 .hero-title {
-  font-family: 'Syne', sans-serif;
-  font-size: clamp(38px, 10vw, 54px);
-  line-height: 0.94;
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(36px, 9.5vw, 50px);
+  line-height: 0.98;
   font-weight: 800;
   letter-spacing: -0.03em;
   margin-bottom: 16px;
@@ -113,9 +150,9 @@ html, body {
 }
 
 .section-title {
-  font-family: 'Syne', sans-serif;
-  font-size: 26px;
-  line-height: 1.08;
+  font-family: 'Inter', sans-serif;
+  font-size: 25px;
+  line-height: 1.12;
   font-weight: 800;
   margin-bottom: 8px;
 }
@@ -361,7 +398,7 @@ input:focus {
 .story-bars {
   display: flex;
   gap: 6px;
-  margin-bottom: 16px;
+  flex: 1;
 }
 
 .story-bars .bar {
@@ -401,7 +438,7 @@ input:focus {
 }
 
 .rank-num {
-  font-family: 'Syne', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 20px;
   font-weight: 800;
   color: var(--accent);
@@ -450,7 +487,7 @@ input:focus {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   background: var(--lime);
   color: #050507;
   padding: 4px 8px;
@@ -459,9 +496,10 @@ input:focus {
 }
 
 .archetype-heading {
-  font-family: 'Syne', sans-serif;
-  font-size: 25px;
-  line-height: 1.1;
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 800;
   margin-bottom: 12px;
 }
 
